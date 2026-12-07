@@ -20,6 +20,12 @@ jobs:
           java-version: '25'
       - name: Check the modern reactor
         run: python3 scripts/test_modern_reactor.py -v
+      - name: Install pinned PlatformScheduler into Maven Local
+        working-directory: ci/vendor/platformscheduler
+        run: |
+          sha256sum -c SHA256SUMS
+          mvn -B -ntp org.apache.maven.plugins:maven-install-plugin:3.1.4:install-file \
+            -Dfile=PlatformScheduler-1.0.0.jar -DpomFile=PlatformScheduler-1.0.0.pom
       - name: Build all modern modules
         run: mvn -B -ntp clean install
       - name: Execute version dispatch proof with real Spigot API
