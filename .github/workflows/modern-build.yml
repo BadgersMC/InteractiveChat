@@ -1,0 +1,32 @@
+name: Modern server build
+on:
+  push:
+    branches: [integration/fain-modern-26.2-plus]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Check the modern reactor
+        run: python3 scripts/test_modern_reactor.py -v
+      - name: Build all modern modules
+        run: mvn -B -ntp clean install
+      - name: Execute version dispatch proof with real Spigot API
+        run: |
+          set -euo pipefail
+          api="$HOME/.m2/repository/org/spigotmc/spigot-api/26.2-R0.1-SNAPSHOT/spigot-api-26.2-R0.1-SNAPSHOT.jar"
+          test -s "$api"
+          mkdir -p target/modern-version-proof
+          javac -cp "$api" -d target/modern-version-proof common/src/main/java/com/loohp/interactivechat/utils/MCVersion.java scripts/ModernVersionProof.java
+          java -cp "target/modern-version-proof:$api" ModernVersionProof
