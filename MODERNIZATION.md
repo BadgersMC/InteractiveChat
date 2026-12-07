@@ -24,3 +24,29 @@ Hosted clean build, dependency provenance and runtime checks on Leaf/Paper
 The existing proxy integrations and shared legacy enum constants are preserved.
 Review version/protocol compatibility, configuration migration, tooltip and
 shulker behavior, moderation, and all applicable tests before release.
+
+## XSeries source build investigation
+
+Both draft PR heads matched the supplied baselines for the modernization work.
+Nine Maven model checks passed again on the two clean worktrees.
+
+LOOHP/XSeries PR #1 head d9f4a39bf9793e18cf89895719bb35df3ca03455
+contains the 26.3 materials, tags and entity types. The source POM identifies
+itself as 13.7.1. InteractiveChat commit 55528e1b selected 13.7.1-Fork-26.3
+two days after the candidate head. This establishes a candidate source mapping
+but does not establish identity with the published artifact.
+
+The unmodified candidate reactor failed at commons because CodeMC did not
+resolve full Spigot 26.2-R0.1-20260616.165333-1. A local build experiment
+uses Spigot API and explicit provided Authlib dependencies with a Java 25
+Surefire toolchain. The candidate is isolated at
+D:/BadgersMC-Dev/XSeries-InteractiveChat-source-20261207 and uses the
+distinct revision 13.7.1-Enthusia-d9f4a39. Build logs are kept in that clone.
+
+The API-only compile reached all six Maven modules and compiled the core test
+sources. Surefire then ran DummyBasicServer.test, which requires a real
+CraftBukkit server and failed with ClassNotFoundException for
+org.bukkit.craftbukkit.Main. The candidate artifact was not installed.
+The core POM exposes xseries.version for explicit source-build testing and
+keeps the released coordinate as its default. Next, provision a real server
+for the XSeries fixture and run the full reactor before changing the CI pin.

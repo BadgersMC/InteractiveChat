@@ -32,6 +32,7 @@
 	<packaging>jar</packaging>
 
 	<properties>
+		<xseries.version>13.7.1-Fork-26.3</xseries.version>
 		<maven.compiler.source>25</maven.compiler.source>
 		<maven.compiler.target>25</maven.compiler.target>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -341,7 +342,7 @@
 		<dependency>
 			<groupId>com.github.cryptomorin</groupId>
 			<artifactId>XSeries</artifactId>
-			<version>13.7.1-Fork-26.3</version>
+			<version>${xseries.version}</version>
 			<scope>compile</scope>
 		</dependency>
 		<dependency>
