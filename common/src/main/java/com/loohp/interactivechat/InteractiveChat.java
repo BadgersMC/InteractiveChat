@@ -148,6 +148,8 @@ public class InteractiveChat extends JavaPlugin {
     public static Boolean discordSrvHook = false;
     public static Boolean dynmapHook = false;
     public static Boolean viaVersionHook = false;
+    /** @deprecated ProtocolSupport targets historical Minecraft servers. */
+    @Deprecated
     public static Boolean protocolSupportHook = false;
     public static Boolean ecoHook = false;
     public static Boolean excellentenchantsHook = false;
@@ -606,11 +608,6 @@ public class InteractiveChat extends JavaPlugin {
         if (isPluginEnabled("ViaVersion")) {
             getServer().getConsoleSender().sendMessage(ChatColor.AQUA + "[InteractiveChat] InteractiveChat has hooked into ViaVersion!");
             viaVersionHook = true;
-        }
-
-        if (isPluginEnabled("ProtocolSupport")) {
-            getServer().getConsoleSender().sendMessage(ChatColor.AQUA + "[InteractiveChat] InteractiveChat has hooked into ProtocolSupport!");
-            protocolSupportHook = true;
         }
 
         if (isPluginEnabled("eco")) {

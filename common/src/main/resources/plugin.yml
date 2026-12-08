@@ -18,7 +18,6 @@ softdepend:
   - dynmap
   - eco
   - ViaVersion
-  - ProtocolSupport
   - LuckPerms
   - MysqlPlayerDataBridge
   - ChatControlRed

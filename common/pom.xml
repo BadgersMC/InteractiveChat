@@ -550,12 +550,12 @@
 			<artifactId>Triton</artifactId>
 			<version>v3.9.5</version>
 			<scope>provided</scope>
-		</dependency>
-		<dependency>
-			<groupId>com.github.ProtocolSupport</groupId>
-			<artifactId>ProtocolSupport</artifactId>
-			<version>master-04834effe2-1</version>
-			<scope>provided</scope>
+			<exclusions>
+				<exclusion>
+					<groupId>net.kyori</groupId>
+					<artifactId>adventure-text-minimessage</artifactId>
+				</exclusion>
+			</exclusions>
 		</dependency>
 		<dependency>
 			<groupId>velocity</groupId>

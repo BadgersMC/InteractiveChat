@@ -169,8 +169,6 @@ public class PlayerUtils implements Listener {
         int protocolVersion = -1;
         if (InteractiveChat.viaVersionHook) {
             protocolVersion = Via.getAPI().getPlayerVersion(player.getUniqueId());
-        } else if (InteractiveChat.protocolSupportHook) {
-            protocolVersion = protocolsupport.api.ProtocolSupportAPI.getProtocolVersion(player).getId();
         } else {
             protocolVersion = InteractiveChat.protocolPlatform.getProtocolVersion(player);
         }
