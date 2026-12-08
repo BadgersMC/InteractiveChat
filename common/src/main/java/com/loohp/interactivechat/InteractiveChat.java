@@ -444,7 +444,7 @@ public class InteractiveChat extends JavaPlugin {
         externalProcessor = new ProcessExternalMessage();
         getServer().getPluginManager().registerEvents(new Debug(), this);
         Metrics metrics = new Metrics(this, BSTATS_PLUGIN_ID);
-        exactMinecraftVersion = Bukkit.getMinecraftVersion();
+        exactMinecraftVersion = Bukkit.getBukkitVersion().split("-", 2)[0];
 
         if (!getDataFolder().exists()) {
             getDataFolder().mkdirs();
