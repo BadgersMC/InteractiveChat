@@ -33,6 +33,9 @@ public class NMS {
         if (instance != null) {
             return instance;
         }
+        if (InteractiveChat.version == null || !InteractiveChat.version.isSupported()) {
+            throw new IllegalStateException("This Enthusia build has NMS adapters only for Minecraft 26.2 and 26.3");
+        }
         try {
             Class<NMSWrapper> nmsImplClass = (Class<NMSWrapper>) Class.forName("com.loohp.interactivechat.nms." + InteractiveChat.version.name());
             instance = nmsImplClass.getConstructor().newInstance();

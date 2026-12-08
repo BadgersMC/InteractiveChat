@@ -148,6 +148,8 @@ public class InteractiveChat extends JavaPlugin {
     public static Boolean discordSrvHook = false;
     public static Boolean dynmapHook = false;
     public static Boolean viaVersionHook = false;
+    /** @deprecated ProtocolSupport targets historical Minecraft servers. */
+    @Deprecated
     public static Boolean protocolSupportHook = false;
     public static Boolean ecoHook = false;
     public static Boolean excellentenchantsHook = false;
@@ -432,18 +434,17 @@ public class InteractiveChat extends JavaPlugin {
     public void onEnable() {
         plugin = this;
 
-        externalProcessor = new ProcessExternalMessage();
-
-        getServer().getPluginManager().registerEvents(new Debug(), this);
-
-        Metrics metrics = new Metrics(this, BSTATS_PLUGIN_ID);
-
-        exactMinecraftVersion = Bukkit.getVersion().substring(Bukkit.getVersion().indexOf("(") + 5, Bukkit.getVersion().indexOf(")"));
         version = MCVersion.resolve();
-
         if (!version.isSupported()) {
-            getServer().getConsoleSender().sendMessage(ChatColor.RED + "[InteractiveChat] This version of minecraft is unsupported! (" + version.toString() + ")");
+            getLogger().severe("InteractiveChat Enthusia supports Minecraft 26.2 and 26.3 only.");
+            getServer().getPluginManager().disablePlugin(this);
+            return;
         }
+
+        externalProcessor = new ProcessExternalMessage();
+        getServer().getPluginManager().registerEvents(new Debug(), this);
+        Metrics metrics = new Metrics(this, BSTATS_PLUGIN_ID);
+        exactMinecraftVersion = Bukkit.getBukkitVersion().split("-", 2)[0];
 
         if (!getDataFolder().exists()) {
             getDataFolder().mkdirs();
@@ -609,11 +610,6 @@ public class InteractiveChat extends JavaPlugin {
             viaVersionHook = true;
         }
 
-        if (isPluginEnabled("ProtocolSupport")) {
-            getServer().getConsoleSender().sendMessage(ChatColor.AQUA + "[InteractiveChat] InteractiveChat has hooked into ProtocolSupport!");
-            protocolSupportHook = true;
-        }
-
         if (isPluginEnabled("eco")) {
             EcoHook.init();
             getServer().getConsoleSender().sendMessage(ChatColor.AQUA + "[InteractiveChat] InteractiveChat has hooked into Eco (Core)!");
@@ -732,6 +728,9 @@ public class InteractiveChat extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (version == null || !version.isSupported()) {
+            return;
+        }
         if (logFilter != null) {
             try {
                 Logger logger = LogManager.getRootLogger();
